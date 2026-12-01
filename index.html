@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rutea - Versión Corredor Vial La Candelaria</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+   
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rutea: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                            dark: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090d16;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Smartphone container Frame */
+        .phone-container {
+            width: 100%;
+            max-width: 412px;
+            height: 870px;
+            max-height: 98vh;
+            background: #ffffff;
+            border-radius: 42px;
+            border: 10px solid #1e293b;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Custom Scrollbar inside phone screen */
+        .screen-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .screen-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .screen-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        /* Pulse Animations for Traffic Markers on Map */
+        @keyframes pulse-red {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        @keyframes pulse-yellow {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        .pin-red { animation: pulse-red 2s infinite; }
+        .pin-yellow { animation: pulse-yellow 2s infinite; }
+       
+        .toast-slide {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Typing dots animation for AI Chatbot */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.-bottom-6{bottom:-1.5rem}.-right-6{right:-1.5rem}.left-4{left:1rem}.right-4{right:1rem}.top-20{top:5rem}.-top-1{top:-0.25rem}.bottom-0{bottom:0px}.bottom-2{bottom:0.5rem}.left-0{left:0px}.left-2{left:0.5rem}.left-\[106px\]{left:106px}.left-\[180px\]{left:180px}.left-\[210px\]{left:210px}.left-\[270px\]{left:270px}.left-\[60px\]{left:60px}.right-0{right:0px}.right-2{right:0.5rem}.right-2\.5{right:0.625rem}.top-\[102px\]{top:102px}.top-\[130px\]{top:130px}.top-\[182px\]{top:182px}.top-\[82px\]{top:82px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mr-1{margin-right:0.25rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-3{margin-top:0.75rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-28{height:7rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-full{height:100%}.h-16{height:4rem}.h-3{height:0.75rem}.h-44{height:11rem}.h-56{height:14rem}.h-64{height:16rem}.h-8{height:2rem}.h-9{height:2.25rem}.max-h-\[340px\]{max-height:340px}.min-h-\[290px\]{min-height:290px}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-20{width:5rem}.w-28{width:7rem}.w-7{width:1.75rem}.w-full{width:100%}.w-14{width:3.5rem}.w-16{width:4rem}.w-3{width:0.75rem}.w-4{width:1rem}.w-8{width:2rem}.w-9{width:2.25rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-32{--tw-translate-y:-8rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-none{resize:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.375rem * var(--tw-space-x-reverse));margin-left:calc(0.375rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-tl-none{border-top-left-radius:0px}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-blue-500\/30{border-color:rgb(59 130 246 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-green-500\/40{border-color:rgb(34 197 94 / 0.4)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-700\/50{border-color:rgb(51 65 85 / 0.5)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-700\/30{border-color:rgb(180 83 9 / 0.3)}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-400\/40{border-color:rgb(129 140 248 / 0.4)}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-blue-600\/20{background-color:rgb(37 99 235 / 0.2)}.bg-blue-900{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-green-500\/10{background-color:rgb(34 197 94 / 0.1)}.bg-green-500\/20{background-color:rgb(34 197 94 / 0.2)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-green-400{--tw-bg-opacity:1;background-color:rgb(74 222 128 / var(--tw-bg-opacity, 1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.bg-indigo-500\/20{background-color:rgb(99 102 241 / 0.2)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-500{--tw-gradient-from:#22c55e var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 197 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-900{--tw-gradient-from:#312e81 var(--tw-gradient-from-position);--tw-gradient-to:rgb(49 46 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-800{--tw-gradient-to:rgb(30 41 59 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e293b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-amber-600{--tw-gradient-to:rgb(217 119 6 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #d97706 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-blue-900{--tw-gradient-to:rgb(30 58 138 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e3a8a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-green-950{--tw-gradient-to:#052e16 var(--tw-gradient-to-position)}.to-blue-700{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-emerald-700{--tw-gradient-to:#047857 var(--tw-gradient-to-position)}.to-green-700{--tw-gradient-to:#15803d var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-0\.5{padding:0.125rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-2{padding-bottom:0.5rem}.pb-20{padding-bottom:5rem}.pl-1\.5{padding-left:0.375rem}.pr-3{padding-right:0.75rem}.pt-3{padding-top:0.75rem}.pb-1{padding-bottom:0.25rem}.pb-3{padding-bottom:0.75rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[8px\]{font-size:8px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[9px\]{font-size:9px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:0.05em}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-green-100{--tw-text-opacity:1;color:rgb(220 252 231 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-green-950{--tw-text-opacity:1;color:rgb(5 46 22 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-blue-500\/20{--tw-shadow-color:rgb(59 130 246 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-green-600\/30{--tw-shadow-color:rgb(22 163 74 / 0.3);--tw-shadow:var(--tw-shadow-colored)}.blur-xl{--tw-blur:blur(24px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-green-500:hover{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11 / var(--tw-ring-opacity, 1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.focus\:ring-green-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(34 197 94 / var(--tw-ring-opacity, 1))}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}</style></head>
+<body>
+
+    <div class="phone-container">
+       
+        <!-- Top Status Bar & Notch -->
+        <div class="bg-slate-900 text-white px-6 pt-3 pb-2 flex justify-between items-center text-xs font-semibold z-50 select-none">
+            <span>9:41</span>
+            <!-- Camera Speaker Notch -->
+            <div class="w-20 h-4 bg-slate-800 rounded-full flex items-center justify-center space-x-2">
+                <div class="w-2 h-2 rounded-full bg-slate-950"></div>
+                <div class="w-2 h-2 rounded-full bg-blue-900"></div>
+            </div>
+            <div class="flex items-center space-x-1.5">
+                <i class="fa-solid fa-signal text-[10px]"></i>
+                <i class="fa-solid fa-wifi text-[10px]"></i>
+                <i class="fa-solid fa-battery-full text-xs text-green-400"></i>
+            </div>
+        </div>
+
+        <!-- App Brand Header with Custom Logo Rutea -->
+        <div class="bg-slate-900 text-white pl-1.5 pr-3 py-2 flex items-center justify-between border-b border-slate-800 z-40">
+            <div class="flex items-center space-x-2">
+                <!-- Logo Oficial Rutea pegado totalmente a la izquierda -->
+                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-lg shadow-blue-500/20 border border-slate-200 shrink-0 p-1">
+                    <svg class="w-full h-full" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ruteaBrandGrad" x1="20" y1="88" x2="92" y2="12" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0044E9"></stop>
+                                <stop offset="50%" stop-color="#0596A6"></stop>
+                                <stop offset="100%" stop-color="#00C875"></stop>
+                            </linearGradient>
+                        </defs>
+                        <!-- Pin de destino superior -->
+                        <path d="M84 46C84 46 66 29.5 66 19C66 11.268 74.0589 5 84 5C93.9411 5 102 11.268 102 19C102 29.5 84 46 84 46Z" stroke="url(#ruteaBrandGrad)" stroke-width="7.5" stroke-linejoin="round"></path>
+                        <circle cx="84" cy="19" r="5.5" fill="url(#ruteaBrandGrad)"></circle>
+                        <!-- Trazado de ruta sinuoso -->
+                        <path d="M36 56L18 85H64C73 85 78 78 78 70.5C78 63 73 56 64 56H48L57 43C60 39 64 38 69 38H84" stroke="url(#ruteaBrandGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+                <div class="text-left">
+                    <div class="flex items-center space-x-1.5">
+                        <h1 class="text-base font-black tracking-wider leading-none text-white uppercase">RUTEA</h1>
+                        <span class="bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[8px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider">v2.0</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 font-medium mt-0.5">Corredor Vial La Candelaria</p>
+                </div>
+            </div>
+           
+            <!-- User Level Badge Indicator -->
+            <div class="flex items-center space-x-1.5 shrink-0">
+                <div id="header-level-badge" class="bg-blue-600/20 border border-blue-500/30 text-blue-300 text-[10px] font-bold px-2 py-1 rounded-full flex items-center space-x-1">
+                    <i class="fa-solid fa-shield-halved text-blue-400 text-[10px]"></i>
+                    <span id="header-level-name">N2: Vecino</span>
+                </div>
+                <!-- Botón directo para descargar archivo HTML al celular -->
+                <button onclick="downloadAppFile()" title="Descargar archivo HTML al celular" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 w-7 h-7 rounded-lg flex items-center justify-center shadow-md transition-transform active:scale-90">
+                    <i class="fa-solid fa-file-arrow-down text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Notification Toast -->
+        <div id="toast-notification" class="absolute top-20 left-4 right-4 bg-slate-900 text-white p-3.5 rounded-2xl shadow-2xl border border-green-500/40 z-50 transform -translate-y-32 opacity-0 pointer-events-none toast-slide flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-green-500/20 border border-green-500/40 text-green-400 flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="flex-1">
+                <h4 id="toast-title" class="text-xs font-bold text-green-400">¡Reporte Registrado!</h4>
+                <p id="toast-msg" class="text-[11px] text-slate-300 leading-snug">Has ganado +50 XP por alertar a la comunidad.</p>
+            </div>
+        </div>
+
+        <!-- MAIN SCREEN SCROLL CONTENT AREA -->
+        <div id="main-scroll-area" class="flex-1 overflow-y-auto screen-scroll bg-slate-50 relative pb-20">
+
+            <!-- SCREEN 1: MAPA & CORREDOR VIAL EN VIVO -->
+            <div id="screen-home" class="p-4 space-y-4">
+               
+                <!-- Gamification User Progress Card -->
+                <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-green-950 rounded-2xl p-4 text-white shadow-lg border border-slate-700/50 relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-green-500/10 rounded-full blur-xl pointer-events-none"></div>
+                   
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-green-400">Corredor Vial La Candelaria</span>
+                            <h2 class="text-lg font-bold text-white leading-tight">Carlos Mendoza</h2>
+                            <p class="text-xs text-slate-300">Rango: <strong id="card-level-title" class="text-green-400">Nivel 2 (Vecino Atento)</strong></p>
+                        </div>
+                        <div class="text-right">
+                            <span id="card-multiplier" class="bg-green-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-full shadow-sm">
+                                1.5x XP
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- XP Progress Bar -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-medium">
+                            <span class="text-slate-300">Puntos Rutea (XP)</span>
+                            <span class="text-white font-bold"><span id="user-xp">350</span> / <span id="next-level-xp">500</span> XP</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-950/60 rounded-full p-0.5 border border-slate-700/50">
+                            <div id="xp-progress-bar" class="h-full bg-gradient-to-r from-green-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 70%;"></div>
+                        </div>
+                        <p id="xp-next-needed" class="text-[10px] text-slate-400 text-right">Faltan 150 XP para desbloquear Nivel 3: Vigía Nodal</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Map of La Candelaria -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2">
+                    <div class="flex justify-between items-center px-1">
+                        <div class="flex items-center space-x-1.5">
+                            <i class="fa-solid fa-route text-green-600 text-sm"></i>
+                            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Mapa Corredor Vial</h3>
+                        </div>
+                        <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
+                            <i class="fa-solid fa-wifi text-green-500 text-[8px] mr-1"></i>En Vivo
+                        </span>
+                    </div>
+
+                    <!-- Map SVG Visual Area -->
+                    <div class="relative w-full h-64 bg-slate-100 rounded-xl overflow-hidden border border-slate-200 select-none shadow-inner">
+                       
+                        <!-- SVG Grid & Street Layout -->
+                        <svg class="w-full h-full bg-slate-200" viewBox="0 0 400 300" preserveAspectRatio="none">
+                            <!-- Background blocks -->
+                            <rect x="0" y="0" width="400" height="300" fill="#e2e8f0"></rect>
+                           
+                            <!-- City Blocks -->
+                            <rect x="20" y="20" width="90" height="70" rx="6" fill="#cbd5e1"></rect>
+                            <rect x="130" y="20" width="130" height="70" rx="6" fill="#cbd5e1"></rect>
+                            <rect x="280" y="20" width="100" height="70" rx="6" fill="#cbd5e1"></rect>
+
+                            <rect x="20" y="110" width="90" height="80" rx="6" fill="#cbd5e1"></rect>
+                            <!-- Sambil Candelaria Block -->
+                            <rect x="130" y="110" width="130" height="80" rx="8" fill="#1e293b"></rect>
+                            <text x="195" y="155" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">Sambil Candelaria</text>
+                           
+                            <rect x="280" y="110" width="100" height="80" rx="6" fill="#cbd5e1"></rect>
+
+                            <rect x="20" y="210" width="90" height="70" rx="6" fill="#cbd5e1"></rect>
+                            <rect x="130" y="210" width="130" height="70" rx="6" fill="#cbd5e1"></rect>
+                            <rect x="280" y="210" width="100" height="70" rx="6" fill="#cbd5e1"></rect>
+
+                            <!-- Main Avenues (Asphalt Roads) -->
+                            <!-- Av. Urdaneta (Horizontal Main Corridor) -->
+                            <rect x="0" y="92" width="400" height="16" fill="#64748b"></rect>
+                            <line x1="0" y1="100" x2="400" y2="100" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="8,6"></line>
+                            <text x="45" y="88" fill="#475569" font-size="8" font-weight="bold">AV. URDANETA (CORREDOR)</text>
+
+                            <!-- Av. México / Andrés Bello -->
+                            <rect x="0" y="192" width="400" height="16" fill="#64748b"></rect>
+                            <line x1="0" y1="200" x2="400" y2="200" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="8,6"></line>
+                            <text x="50" y="188" fill="#475569" font-size="8" font-weight="bold">AV. MÉXICO / BELLAS ARTES</text>
+
+                            <!-- Av. Fuerzas Armadas (Vertical) -->
+                            <rect x="112" y="0" width="16" height="300" fill="#475569"></rect>
+                            <line x1="120" y1="0" x2="120" y2="300" stroke="#ef4444" stroke-width="1.5"></line>
+                            <text x="110" y="15" fill="#334155" font-size="7" font-weight="bold" transform="rotate(-90 110,15)">AV. FUERZAS ARMADAS</text>
+                        </svg>
+
+                        <!-- DYNAMIC ACTIVE TRAFFIC PINS ON MAP -->
+                        <!-- Pin 1: Ferrenquín -->
+                        <div class="absolute top-[82px] left-[60px] cursor-pointer group" onclick="showPinDetails('Ferrenquín', 'Autobuses en doble fila obstruyendo paso', 'Hace 5 min', 'Cuello de Botella')">
+                            <div class="pin-red bg-red-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow-md border-2 border-white">
+                                <i class="fa-solid fa-bus"></i>
+                            </div>
+                        </div>
+
+                        <!-- Pin 2: Manduca / Peligro -->
+                        <div class="absolute top-[82px] left-[270px] cursor-pointer group" onclick="showPinDetails('Manduca a Peligro', 'Hueco severo en canal derecho', 'Hace 12 min', 'Daño Vial')">
+                            <div class="pin-yellow bg-amber-500 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow-md border-2 border-white">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+
+                        <!-- Pin 3: Sambil Candelaria / Av. Urdaneta -->
+                        <div class="absolute top-[102px] left-[180px] cursor-pointer group" onclick="showPinDetails('Sambil Candelaria', 'Retención por carga/descarga comercial', 'Hace 2 min', 'Lento')">
+                            <div class="pin-yellow bg-amber-500 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow-md border-2 border-white">
+                                <i class="fa-solid fa-truck-ramp-box"></i>
+                            </div>
+                        </div>
+
+                        <!-- Pin 4: Av. Fuerzas Armadas (BusCaracas) -->
+                        <div class="absolute top-[182px] left-[106px] cursor-pointer group" onclick="showPinDetails('Cruce Av. México / Fuerzas Armadas', 'Semáforo descalibrado y parada congestionada', 'Hace 25 min', 'Parada Crítica')">
+                            <div class="pin-red bg-red-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs shadow-md border-2 border-white">
+                                <i class="fa-solid fa-traffic-light"></i>
+                            </div>
+                        </div>
+
+                        <!-- User Pin Location -->
+                        <div class="absolute top-[130px] left-[210px] flex items-center justify-center">
+                            <div class="w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg animate-ping absolute"></div>
+                            <div class="w-3 h-3 bg-blue-600 rounded-full border-2 border-white shadow-md relative"></div>
+                        </div>
+
+                        <!-- Map Overlay Info Banner -->
+                        <div id="map-info-banner" class="absolute bottom-2 left-2 right-2 bg-slate-900/90 backdrop-blur-md text-white p-2.5 rounded-xl border border-slate-700/80 text-xs flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                                <div>
+                                    <p id="map-info-title" class="font-bold leading-none text-slate-100">Ferrenquín: Doble Fila</p>
+                                    <p id="map-info-sub" class="text-[10px] text-slate-400">Reportado por 4 vecinos y 2 chóferes</p>
+                                </div>
+                            </div>
+                            <button onclick="confirmMapPin()" class="bg-green-600 hover:bg-green-500 text-white font-bold text-[10px] px-2.5 py-1 rounded-lg transition-colors">
+                                Validar (+10 XP)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Dual Action Cards: Reportar & Preguntar a IA -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="switchTab('report')" class="bg-gradient-to-br from-emerald-600 to-green-700 text-white p-3.5 rounded-2xl shadow-md text-left flex flex-col justify-between transition-transform active:scale-95">
+                        <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-bullhorn text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs leading-tight">Reportar Vía</h4>
+                            <p class="text-[10px] text-green-100 mt-0.5">+50 XP al instante</p>
+                        </div>
+                    </button>
+
+                    <button onclick="switchTab('ai')" class="bg-gradient-to-br from-indigo-600 to-blue-700 text-white p-3.5 rounded-2xl shadow-md text-left flex flex-col justify-between transition-transform active:scale-95">
+                        <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center mb-2">
+                            <i class="fa-solid fa-robot text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs leading-tight">Rutea IA Copilot</h4>
+                            <p class="text-[10px] text-blue-100 mt-0.5">Consulta rutas y tráfico</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Chat entre Usuarios (Comunidad La Candelaria) -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-900 text-white px-3.5 py-2.5 flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <h3 class="text-xs font-bold">Chat entre Usuarios • La Candelaria</h3>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-semibold">34 vecinos en línea</span>
+                    </div>
+
+                    <div id="users-chat-feed" class="p-3 space-y-2 h-44 overflow-y-auto screen-scroll bg-slate-50 text-xs">
+                        <div class="bg-white border border-slate-200 rounded-xl p-2 shadow-sm">
+                            <div class="flex justify-between items-center mb-0.5">
+                                <span class="font-bold text-slate-800 text-[10px]"><i class="fa-solid fa-user text-emerald-600 mr-1"></i>María G. (Vecina)</span>
+                                <span class="text-[9px] text-slate-400">09:34 AM</span>
+                            </div>
+                            <p class="text-slate-600 text-[11px]">Frente al Sambil Candelaria está lento por descarga, si van a pie pasen por la acera de enfrente.</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl p-2 shadow-sm">
+                            <div class="flex justify-between items-center mb-0.5">
+                                <span class="font-bold text-slate-800 text-[10px]"><i class="fa-solid fa-user text-blue-600 mr-1"></i>Luis T. (Peatón / Usuario)</span>
+                                <span class="text-[9px] text-slate-400">09:38 AM</span>
+                            </div>
+                            <p class="text-slate-600 text-[11px]">Gracias por el aviso María. Por Av. México hacia Bellas Artes se avanza bien.</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleUsersChatSubmit(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center space-x-2">
+                        <input id="users-chat-input" type="text" required="" placeholder="Escribir en el chat de usuarios..." class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- SCREEN 2: SECCIÓN CHÓFERES & COMUNICACIÓN CON LÍNEA -->
+            <div id="screen-drivers" class="p-4 space-y-4 hidden">
+               
+                <!-- Driver Active Unit Header -->
+                <div class="bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 rounded-2xl p-4 text-slate-950 shadow-lg relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="bg-slate-950/80 text-amber-400 text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">Módulo Transporte Público</span>
+                            <h2 class="text-base font-black text-slate-950 mt-1 leading-tight">Línea Unión Conductores Candelaria</h2>
+                            <p class="text-xs font-semibold text-amber-950">Unidad #042 • Encava ENT-610 • En Ruta</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center text-lg shadow-md">
+                            <i class="fa-solid fa-bus-simple"></i>
+                        </div>
+                    </div>
+
+                    <!-- Quick Driver One-Tap Alerts -->
+                    <div class="mt-3 pt-3 border-t border-amber-700/30">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-900 mb-2">Alerta Rápida al Despacho y Colegas:</p>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button onclick="sendQuickDriverAlert('🚨 Tranca fuerte en Av. Urdaneta')" class="bg-slate-950 hover:bg-slate-800 text-white text-[10px] font-bold py-2 px-1.5 rounded-xl flex flex-col items-center justify-center space-y-1 transition-transform active:scale-95">
+                                <i class="fa-solid fa-road-barrier text-red-400"></i>
+                                <span>Tranca Vía</span>
+                            </button>
+                            <button onclick="sendQuickDriverAlert('🔄 Desvío activo por Av. México')" class="bg-slate-950 hover:bg-slate-800 text-white text-[10px] font-bold py-2 px-1.5 rounded-xl flex flex-col items-center justify-center space-y-1 transition-transform active:scale-95">
+                                <i class="fa-solid fa-signs-post text-amber-400"></i>
+                                <span>Desvío Ruta</span>
+                            </button>
+                            <button onclick="sendQuickDriverAlert('👥 Parada full frente a Sambil')" class="bg-slate-950 hover:bg-slate-800 text-white text-[10px] font-bold py-2 px-1.5 rounded-xl flex flex-col items-center justify-center space-y-1 transition-transform active:scale-95">
+                                <i class="fa-solid fa-users text-green-400"></i>
+                                <span>Parada Full</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canal de Comunicación con la Línea (Frecuencia / Chat Despacho) -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-slate-900 text-white px-3.5 py-2.5 flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                            <h3 class="text-xs font-bold">Radio-Chat de Línea (Canal 04)</h3>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-semibold">18 unidades activas</span>
+                    </div>
+
+                    <!-- Messages Feed -->
+                    <div id="driver-chat-feed" class="p-3 space-y-2.5 h-56 overflow-y-auto screen-scroll bg-slate-50 text-xs">
+                       
+                        <!-- Dispatch Message -->
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-extrabold text-amber-800 text-[10px]"><i class="fa-solid fa-headset mr-1"></i>Central Despacho (Plaza Candelaria)</span>
+                                <span class="text-[9px] text-slate-400">09:30 AM</span>
+                            </div>
+                            <p class="text-slate-700 text-[11px]">Atención unidades bajando por Urdaneta: fiscalización vial en esquina Ferrenquín. No hacer doble fila.</p>
+                        </div>
+
+                        <!-- Another Driver Message -->
+                        <div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-slate-800 text-[10px]"><i class="fa-solid fa-bus text-blue-600 mr-1"></i>Unidad #019 (J. Pérez)</span>
+                                <span class="text-[9px] text-slate-400">09:36 AM</span>
+                            </div>
+                            <p class="text-slate-600 text-[11px]">Copiado central. Estoy pasando Sambil Candelaria, flujo lento por camión descargando en canal derecho.</p>
+                        </div>
+
+                        <!-- Another Driver Message -->
+                        <div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-slate-800 text-[10px]"><i class="fa-solid fa-bus text-green-600 mr-1"></i>Unidad #031 (M. Rojas)</span>
+                                <span class="text-[9px] text-slate-400">09:39 AM</span>
+                            </div>
+                            <p class="text-slate-600 text-[11px]">Av. México despejada hacia Bellas Artes. Si Urdaneta tranca, conviene bajar por Av. Este 2.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- Send Message to Line Input -->
+                    <form onsubmit="handleDriverChatSubmit(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center space-x-2">
+                        <input id="driver-chat-input" type="text" required="" placeholder="Reportar a tu línea o central..." class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform active:scale-95">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Driver Incident Report Form -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
+                    <h4 class="text-xs font-bold text-slate-800 flex items-center space-x-1.5">
+                        <i class="fa-solid fa-clipboard-check text-amber-600"></i>
+                        <span>Bitácora Operativa de Unidad</span>
+                    </h4>
+                    <div class="grid grid-cols-2 gap-2">
+                        <select id="driver-incident-point" class="bg-slate-50 border border-slate-200 rounded-xl p-2 text-[11px] font-medium text-slate-700">
+                            <option value="Esq. Ferrenquín">Esq. Ferrenquín</option>
+                            <option value="Sambil Candelaria">Sambil Candelaria</option>
+                            <option value="Esq. Manduca a Peligro">Manduca a Peligro</option>
+                            <option value="Parada Bellas Artes">Parada Bellas Artes</option>
+                        </select>
+                        <select id="driver-incident-status" class="bg-slate-50 border border-slate-200 rounded-xl p-2 text-[11px] font-medium text-slate-700">
+                            <option value="Parada Bloqueada">Parada Bloqueada</option>
+                            <option value="Falla Mecánica Leve">Falla Mecánica</option>
+                            <option value="Exceso de Pasajeros">Exceso Pasajeros</option>
+                            <option value="Vía Despejada">Vía Despejada</option>
+                        </select>
+                    </div>
+                    <button onclick="submitDriverLog()" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold text-xs py-2.5 rounded-xl transition-colors">
+                        Registrar en Central (+30 XP Chófer)
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- SCREEN 3: CHATBOX CON IA (CUELLOS DE BOTELLA Y RUTAS) -->
+            <div id="screen-ai" class="p-4 space-y-3 flex flex-col h-full hidden">
+               
+                <!-- AI Header Card -->
+                <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 rounded-2xl p-3.5 text-white shadow-md border border-indigo-500/30 flex items-center space-x-3 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300 text-lg shrink-0">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <h3 class="text-sm font-bold text-white leading-none">Rutea IA • Analista Vial</h3>
+                            <span class="bg-emerald-500/20 text-emerald-300 text-[9px] font-bold px-1.5 py-0.5 rounded">Online</span>
+                        </div>
+                        <p class="text-[11px] text-indigo-200 mt-1 leading-snug">Pregúntame sobre cuellos de botella, esquinas trancadas o rutas alternas en La Candelaria.</p>
+                    </div>
+                </div>
+
+                <!-- Suggested Prompts Chips -->
+                <div class="flex gap-1.5 overflow-x-auto pb-1 shrink-0 no-scrollbar">
+                    <button onclick="askSuggestedAI('¿Dónde hay cuellos de botella ahorita en La Candelaria?')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10px] font-bold px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-colors">
+                        🚦 ¿Cuellos de botella hoy?
+                    </button>
+                    <button onclick="askSuggestedAI('Dame una ruta alterna para evitar la tranca de Ferrenquín y Sambil')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10px] font-bold px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-colors">
+                        🔀 Evitar Sambil / Ferrenquín
+                    </button>
+                    <button onclick="askSuggestedAI('¿Cómo está el paso hacia Bellas Artes y Av. México?')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10px] font-bold px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-colors">
+                        🚌 Paso hacia Bellas Artes
+                    </button>
+                </div>
+
+                <!-- AI Chat Messages Container -->
+                <div id="ai-chat-messages" class="flex-1 bg-white rounded-2xl border border-slate-200 p-3 space-y-3 overflow-y-auto screen-scroll min-h-[290px] max-h-[340px]">
+                   
+                    <!-- Initial AI Greeting -->
+                    <div class="flex items-start space-x-2">
+                        <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="bg-slate-100 text-slate-800 rounded-2xl rounded-tl-none p-3 text-xs leading-relaxed border border-slate-200/70">
+                            <p class="font-bold text-indigo-700 mb-1">¡Hola! Soy Rutea IA 🤖</p>
+                            <p>Monitoreo en tiempo real los reportes de vecinos y chóferes en el <strong>Corredor Vial La Candelaria</strong>.</p>
+                            <p class="mt-1.5 text-slate-600">Actualmente detecto congestión moderada en <strong>Esquina Ferrenquín</strong> y frente al <strong>Sambil Candelaria</strong>. ¿Qué ruta necesitas consultar?</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- AI Chat Input Form -->
+                <form onsubmit="handleAIChatSubmit(event)" class="flex items-center space-x-2 shrink-0 pt-1">
+                    <input id="ai-chat-input" type="text" required="" placeholder="Ej: ¿Por dónde subo sin agarrar cola en Urdaneta?" class="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button id="ai-send-btn" type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2.5 rounded-xl shadow-md flex items-center justify-center shrink-0 transition-transform active:scale-95">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+
+            </div>
+
+            <!-- SCREEN 4: FORMULARIO DE REPORTE CIUDADANO -->
+            <div id="screen-report" class="p-4 space-y-4 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-camera-retro text-green-600"></i>
+                            <span>Reporte Ciudadano Rutea</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Tu reporte alimenta tanto el mapa como el análisis de Rutea IA.</p>
+                    </div>
+
+                    <form id="report-form" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
+                        <!-- Incident Category -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tipo de Incidencia</label>
+                            <select id="report-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-green-500 focus:outline-none">
+                                <option value="Autobús en Doble Fila">🚌 Autobús / Camión en Doble Fila</option>
+                                <option value="Cuello de Botella / Tranca">🚦 Cuello de Botella en Esquina</option>
+                                <option value="Hueco o Acera Rota">⚠️ Hueco Severo / Acera Rota</option>
+                                <option value="Parada a Oscuras">💡 Parada Oscura / Insegura</option>
+                                <option value="Carga Comercial Ilegal">📦 Bloqueo por Carga Comercial</option>
+                            </select>
+                        </div>
+
+                        <!-- Specific Key Location -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Esquina o Punto Clave</label>
+                            <select id="report-location" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-green-500 focus:outline-none">
+                                <option value="Esquina Ferrenquín">Esquina Ferrenquín (Av. Urdaneta)</option>
+                                <option value="Esquina Manduca">Esquina Manduca</option>
+                                <option value="Esquina Peligro">Esquina Peligro</option>
+                                <option value="Frente a Sambil Candelaria">Frente a Sambil Candelaria</option>
+                                <option value="Av. Andrés Bello (Cruce Norte)">Av. Andrés Bello (Cruce Norte)</option>
+                                <option value="Av. México - Metro Bellas Artes">Av. México - Metro Bellas Artes</option>
+                                <option value="Av. Fuerzas Armadas (BusCaracas)">Av. Fuerzas Armadas (BusCaracas)</option>
+                            </select>
+                        </div>
+
+                        <!-- Comment / Description -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Detalle del Estado Vial</label>
+                            <textarea id="report-comment" rows="3" required="" placeholder="Ej: Dos unidades bloqueando canal derecho hacia Bellas Artes..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-green-500 focus:outline-none resize-none"></textarea>
+                        </div>
+
+                        <!-- Simulated Photo Upload Field -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Evidencia Fotográfica</label>
+                            <div class="border-2 border-dashed border-slate-300 rounded-xl p-3 text-center bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer" onclick="triggerPhotoSim()">
+                                <i class="fa-solid fa-cloud-arrow-up text-xl text-slate-400 mb-1"></i>
+                                <p id="photo-upload-label" class="text-xs text-slate-600 font-medium">Toca para adjuntar foto de la vía</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Geolocalización Corredor Vial activada</p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-500 text-slate-950 font-black text-xs py-3 rounded-xl shadow-lg shadow-green-600/30 transition-transform active:scale-98 uppercase tracking-wider flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                            <span>Publicar en Rutea (+50 XP)</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SCREEN 5: NIVELES Y PERFIL -->
+            <div id="screen-profile" class="p-4 space-y-4 hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center shadow-sm relative space-y-3">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-700 rounded-full mx-auto flex items-center justify-center text-white text-2xl font-black shadow-lg border-4 border-white">
+                        CM
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Carlos Mendoza</h3>
+                        <p class="text-xs text-slate-500">Comunidad Rutea • La Candelaria</p>
+                    </div>
+
+                    <!-- Stat Counters Strip -->
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+                        <div class="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                            <span id="stat-reports-count" class="block text-base font-black text-slate-900">14</span>
+                            <span class="text-[9px] text-slate-500 font-bold uppercase">Reportes</span>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                            <span class="block text-base font-black text-green-600">98%</span>
+                            <span class="text-[9px] text-slate-500 font-bold uppercase">Precisión</span>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                            <span id="stat-level-text" class="block text-base font-black text-blue-600">Nivel 2</span>
+                            <span class="text-[9px] text-slate-500 font-bold uppercase">Rango</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level Tiers Breakdown -->
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider px-1">Niveles y Beneficios Locales</h4>
+                   
+                    <div class="bg-green-50 rounded-2xl p-3 border-2 border-green-500 shadow-sm flex items-start space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-green-600 text-white font-black flex items-center justify-center shrink-0 text-xs">N2</div>
+                        <div class="flex-1">
+                            <h5 class="text-xs font-bold text-green-950">Nivel 2: Vecino Atento (Actual)</h5>
+                            <p class="text-[11px] text-green-800 mt-0.5">Validación prioritaria en el mapa y acceso completo a Rutea IA.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-start space-x-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white font-black flex items-center justify-center shrink-0 text-xs">N3</div>
+                        <div class="flex-1">
+                            <h5 class="text-xs font-bold text-slate-900">Nivel 3: Vigía Nodal (500 XP)</h5>
+                            <p class="text-[11px] text-slate-600 mt-0.5">15% Desc. en comercios aliados del Sambil Candelaria y panaderías de la zona.</p>
+                            <button onclick="redeemPerk('15% Desc. Comercios La Candelaria')" class="mt-1.5 text-[10px] font-bold text-amber-700 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg">
+                                Canjear Beneficio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM FIXED APP NAVIGATION BAR (5 TABS) -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-2 flex justify-around items-center z-40">
+            <button id="tab-home" onclick="switchTab('home')" class="flex flex-col items-center space-y-1 text-green-600 w-14 relative">
+                <i class="fa-solid fa-map-location-dot text-base"></i>
+                <span class="text-[9px] font-bold">Mapa</span>
+            </button>
+            <button id="tab-drivers" onclick="switchTab('drivers')" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-slate-600 w-14 relative">
+                <i class="fa-solid fa-bus text-base"></i>
+                <span class="text-[9px] font-bold">Chóferes</span>
+            </button>
+            <button id="tab-ai" onclick="switchTab('ai')" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-slate-600 w-14 relative">
+                <span class="absolute -top-1 right-2.5 w-2 h-2 rounded-full bg-indigo-500"></span>
+                <i class="fa-solid fa-robot text-base"></i>
+                <span class="text-[9px] font-bold">Rutea IA</span>
+            </button>
+            <button id="tab-report" onclick="switchTab('report')" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-slate-600 w-14 relative">
+                <i class="fa-solid fa-circle-plus text-base"></i>
+                <span class="text-[9px] font-bold">Reportar</span>
+            </button>
+            <button id="tab-profile" onclick="switchTab('profile')" class="flex flex-col items-center space-y-1 text-slate-400 hover:text-slate-600 w-14 relative">
+                <i class="fa-solid fa-award text-base"></i>
+                <span class="text-[9px] font-bold">Niveles</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // APP STATE MANAGEMENT
+        let state = {
+            xp: 350,
+            level: 2,
+            reportsCount: 14,
+            activeIncidents: [
+                "Esquina Ferrenquín (Av. Urdaneta): Autobuses en doble fila generando cuello de botella.",
+                "Frente a Sambil Candelaria: Retención moderada por carga y descarga comercial en canal derecho.",
+                "Manduca a Peligro: Hueco severo en canal derecho reduce velocidad de circulación.",
+                "Cruce Av. México / Av. Fuerzas Armadas: Semáforo descalibrado y parada congestionada."
+            ]
+        };
+
+        const levels = [
+            { level: 1, name: "N1: Transeúnte", title: "Nivel 1 (Transeúnte)", multiplier: "1.0x", maxXP: 200 },
+            { level: 2, name: "N2: Vecino", title: "Nivel 2 (Vecino Atento)", multiplier: "1.5x", maxXP: 500 },
+            { level: 3, name: "N3: Vigía", title: "Nivel 3 (Vigía Nodal)", multiplier: "2.0x", maxXP: 1000 },
+            { level: 4, name: "N4: Líder", title: "Nivel 4 (Líder Candelaria)", multiplier: "3.0x", maxXP: 2000 }
+        ];
+
+        // TAB NAVIGATION LOGIC
+        function switchTab(tabName) {
+            const tabs = ['home', 'drivers', 'ai', 'report', 'profile'];
+            tabs.forEach(name => {
+                document.getElementById(`screen-${name}`).classList.add('hidden');
+                const navBtn = document.getElementById(`tab-${name}`);
+                navBtn.className = "flex flex-col items-center space-y-1 text-slate-400 hover:text-slate-600 w-14 relative";
+            });
+
+            document.getElementById(`screen-${tabName}`).classList.remove('hidden');
+            const activeColor = tabName === 'drivers' ? 'text-amber-600' : (tabName === 'ai' ? 'text-indigo-600' : 'text-green-600');
+            document.getElementById(`tab-${tabName}`).className = `flex flex-col items-center space-y-1 ${activeColor} w-14 relative`;
+           
+            document.getElementById('main-scroll-area').scrollTop = 0;
+        }
+
+        // ADD XP AND CHECK LEVEL UP LOGIC
+        function addXP(amount) {
+            state.xp += amount;
+            const currentLevelData = levels.find(l => l.level === state.level);
+
+            if (state.xp >= currentLevelData.maxXP && state.level < 4) {
+                state.level++;
+                showToast("🎉 ¡SUBISTE DE NIVEL!", `Ahora eres Nivel ${state.level}. ¡Tus reportes valen más!`);
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            const currentLevelData = levels.find(l => l.level === state.level);
+
+            document.getElementById('header-level-name').innerText = currentLevelData.name;
+            document.getElementById('card-level-title').innerText = currentLevelData.title;
+            document.getElementById('card-multiplier').innerText = `${currentLevelData.multiplier} XP`;
+           
+            document.getElementById('user-xp').innerText = state.xp;
+            document.getElementById('next-level-xp').innerText = currentLevelData.maxXP;
+           
+            const progressPercent = Math.min((state.xp / currentLevelData.maxXP) * 100, 100);
+            document.getElementById('xp-progress-bar').style.width = `${progressPercent}%`;
+
+            const remaining = Math.max(currentLevelData.maxXP - state.xp, 0);
+            document.getElementById('xp-next-needed').innerText = remaining > 0
+                ? `Faltan ${remaining} XP para el siguiente nivel`
+                : `¡Nivel Máximo Alcanzado!`;
+
+            document.getElementById('stat-reports-count').innerText = state.reportsCount;
+            document.getElementById('stat-level-text').innerText = `Nivel ${state.level}`;
+        }
+
+        // TOAST NOTIFICATIONS
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-msg').innerText = msg;
+
+            toast.classList.remove('-translate-y-32', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('-translate-y-32', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // DESCARGA DIRECTA DEL ARCHIVO HTML AL CELULAR
+        function downloadAppFile() {
+            try {
+                const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "Rutea_LaCandelaria.html";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast("📥 Descargando Archivo", "Revisa la carpeta 'Descargas' en la app Archivos de tu celular.");
+            } catch (e) {
+                showToast("Aviso de Descarga", "Usa el botón descargar de la barra superior del editor.");
+            }
+        }
+
+        // ==========================================
+        // CHAT ENTRE USUARIOS (VECINOS / PASAJEROS)
+        // ==========================================
+        function appendUserMessage(sender, iconClass, text) {
+            const feed = document.getElementById('users-chat-feed');
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = "bg-emerald-50/70 border border-emerald-200 rounded-xl p-2 shadow-sm";
+            msgDiv.innerHTML = `
+                <div class="flex justify-between items-center mb-0.5">
+                    <span class="font-bold text-slate-900 text-[10px]"><i class="${iconClass} mr-1"></i>${sender}</span>
+                    <span class="text-[9px] text-slate-400">${timeStr}</span>
+                </div>
+                <p class="text-slate-700 text-[11px]">${escapeHTML(text)}</p>
+            `;
+            feed.appendChild(msgDiv);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function handleUsersChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('users-chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            appendUserMessage("Carlos M. (Tú)", "fa-solid fa-user-check text-emerald-600", msg);
+            state.activeIncidents.unshift(`Chat Usuarios: ${msg}`);
+            input.value = '';
+            addXP(10);
+            showToast("Mensaje Enviado", "Compartiste un dato con los usuarios de La Candelaria (+10 XP).");
+
+            setTimeout(() => {
+                appendUserMessage("Andrés P. (Vecino)", "fa-solid fa-user text-indigo-600", "Anotado, gracias por compartirlo por aquí.");
+            }, 1200);
+        }
+
+        // CITIZEN REPORT FORM HANDLER
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const location = document.getElementById('report-location').value;
+            const type = document.getElementById('report-type').value;
+            const comment = document.getElementById('report-comment').value;
+
+            state.reportsCount++;
+            state.activeIncidents.unshift(`${location}: ${type} (${comment})`);
+            addXP(50);
+
+            showToast("¡Reporte Publicado!", `Alerta enviada para ${location}: ${type}.`);
+           
+            document.getElementById('report-form').reset();
+            document.getElementById('photo-upload-label').innerText = "Toca para adjuntar foto de la vía";
+            switchTab('home');
+        }
+
+        function triggerPhotoSim() {
+            document.getElementById('photo-upload-label').innerText = "📷 Evidencia_Corredor_Candelaria.jpg (Lista)";
+        }
+
+        // MAP PIN DETAILS INTERACTION
+        function showPinDetails(title, desc, time, status) {
+            document.getElementById('map-info-title').innerText = `${title}: ${status}`;
+            document.getElementById('map-info-sub').innerText = `${desc} (${time})`;
+        }
+
+        function confirmMapPin() {
+            addXP(10);
+            showToast("¡Confirmación Registrada!", "Gracias por validar el estado del corredor (+10 XP).");
+        }
+
+        function redeemPerk(perkName) {
+            if (state.level < 3) {
+                showToast("Nivel Insuficiente", "Necesitas alcanzar Nivel 3 (Vigía Nodal) para canjear.");
+            } else {
+                showToast("¡Cupón Canjeado!", `Has activado tu beneficio: ${perkName}.`);
+            }
+        }
+
+        // ==========================================
+        // SECCIÓN CHÓFERES: COMUNICACIÓN CON LÍNEA
+        // ==========================================
+        function appendDriverMessage(sender, badgeColor, text) {
+            const feed = document.getElementById('driver-chat-feed');
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = "bg-amber-50/80 border border-amber-300 rounded-xl p-2.5 shadow-sm";
+            msgDiv.innerHTML = `
+                <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold text-slate-900 text-[10px]"><i class="fa-solid fa-bus ${badgeColor} mr-1"></i>${sender}</span>
+                    <span class="text-[9px] text-slate-400">${timeStr}</span>
+                </div>
+                <p class="text-slate-700 text-[11px]">${escapeHTML(text)}</p>
+            `;
+            feed.appendChild(msgDiv);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function handleDriverChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('driver-chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            appendDriverMessage("Unidad #042 (Tú)", "text-amber-600", msg);
+            state.activeIncidents.unshift(`Reporte Chófer Unidad #042: ${msg}`);
+            input.value = '';
+            addXP(15);
+            showToast("Transmitido a la Línea", "Tu mensaje llegó a la Central y 18 unidades (+15 XP).");
+        }
+
+        function sendQuickDriverAlert(alertText) {
+            appendDriverMessage("Unidad #042 • ALERTA RÁPIDA", "text-red-600", alertText);
+            state.activeIncidents.unshift(`Alerta Chófer: ${alertText}`);
+            addXP(20);
+            showToast("Alerta Enviada a Línea", `${alertText} (+20 XP).`);
+        }
+
+        function submitDriverLog() {
+            const point = document.getElementById('driver-incident-point').value;
+            const status = document.getElementById('driver-incident-status').value;
+            const summary = `Bitácora en ${point}: ${status}`;
+           
+            appendDriverMessage("Unidad #042 • BITÁCORA", "text-indigo-600", summary);
+            state.activeIncidents.unshift(summary);
+            addXP(30);
+            showToast("Bitácora Registrada", `Central notificada sobre ${point} (+30 XP).`);
+        }
+
+        // ==========================================
+        // SECCIÓN CHATBOX CON IA (GEMINI API)
+        // ==========================================
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function formatAIResponse(text) {
+            return escapeHTML(text)
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function appendAIChatBubble(role, htmlContent, isLoading = false) {
+            const container = document.getElementById('ai-chat-messages');
+            const wrapper = document.createElement('div');
+           
+            if (role === 'user') {
+                wrapper.className = "flex items-start justify-end space-x-2";
+                wrapper.innerHTML = `
+                    <div class="bg-indigo-600 text-white rounded-2xl rounded-tr-none p-3 text-xs leading-relaxed max-w-[82%] shadow-sm">
+                        ${escapeHTML(htmlContent)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = "flex items-start space-x-2";
+                if (isLoading) wrapper.id = "ai-loading-bubble";
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-slate-100 text-slate-800 rounded-2xl rounded-tl-none p-3 text-xs leading-relaxed border border-slate-200/70 max-w-[85%]">
+                        ${htmlContent}
+                    </div>
+                `;
+            }
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+            return wrapper;
+        }
+
+        function askSuggestedAI(question) {
+            document.getElementById('ai-chat-input').value = question;
+            handleAIChatSubmit(new Event('submit'));
+        }
+
+        async function handleAIChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-chat-input');
+            const sendBtn = document.getElementById('ai-send-btn');
+            const userQuery = input.value.trim();
+            if (!userQuery) return;
+
+            // Render user message
+            appendAIChatBubble('user', userQuery);
+            input.value = '';
+            input.disabled = true;
+            sendBtn.disabled = true;
+
+            // Show typing indicator
+            const loadingHTML = `
+                <div class="flex items-center space-x-1 py-1">
+                    <div class="w-1.5 h-1.5 bg-indigo-500 rounded-full typing-dot"></div>
+                    <div class="w-1.5 h-1.5 bg-indigo-500 rounded-full typing-dot"></div>
+                    <div class="w-1.5 h-1.5 bg-indigo-500 rounded-full typing-dot"></div>
+                    <span class="text-[10px] text-slate-500 ml-1.5 font-medium">Analizando corredor vial...</span>
+                </div>
+            `;
+            const loadingBubble = appendAIChatBubble('ai', loadingHTML, true);
+
+            // Call Gemini API with exponential backoff
+            const responseText = await fetchRuteaAIResponse(userQuery);
+           
+            loadingBubble.remove();
+            appendAIChatBubble('ai', formatAIResponse(responseText));
+
+            input.disabled = false;
+            sendBtn.disabled = false;
+            input.focus();
+        }
+
+        async function fetchRuteaAIResponse(userQuery) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `Eres "Rutea IA", el copiloto inteligente de movilidad urbana de la app "Rutea - Versión Corredor Vial La Candelaria" en Caracas, Venezuela.
+Tu especialidad es ayudar a conductores, chóferes de transporte público y vecinos a identificar cuellos de botella, esquinas congestionadas y sugerir rutas alternas prácticas dentro de La Candelaria (Av. Urdaneta, Esquina Ferrenquín, Manduca, Peligro, Sambil Candelaria, Av. México, Bellas Artes, Av. Andrés Bello, Av. Fuerzas Armadas y Av. Este 2).
+
+Estado actual de reportes en vivo en el corredor:
+${state.activeIncidents.map((item, i) => `${i + 1}. ${item}`).join('\n')}
+
+Reglas de respuesta:
+- Sé conciso, directo, práctico y amable (máximo 3 párrafos cortos o viñetas).
+- Usa referencias reales de esquinas y avenidas de La Candelaria, Caracas.
+- Sugiere siempre una vía alterna clara cuando reporten un cuello de botella.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const maxRetries = 4;
+            let delay = 1000;
+
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text;
+                    throw new Error("Respuesta vacía");
+                } catch (err) {
+                    if (attempt === maxRetries) {
+                        return fallbackLocalAIResponse(userQuery);
+                    }
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Local intelligent fallback if offline or API unavailable
+        function fallbackLocalAIResponse(query) {
+            const q = query.toLowerCase();
+            if (q.includes('ferrenquín') || q.includes('sambil') || q.includes('urdaneta')) {
+                return "🚦 **Cuello de botella detectado en Av. Urdaneta:** Hay retención entre **Esquina Ferrenquín** y el **Sambil Candelaria** por autobuses en doble fila y descarga comercial.\n\n🔀 **Ruta Alterna sugerida:** Baja hacia la **Av. México (Bellas Artes)** o toma la **Av. Este 2** para reincorporarte más adelante hacia Plaza Candelaria.";
+            }
+            if (q.includes('bellas artes') || q.includes('méxico')) {
+                return "🚌 **Estado Av. México / Bellas Artes:** Circulación fluida en sentido Este-Oeste. Solo precaución en el cruce con **Av. Fuerzas Armadas** por semáforo intermitente.";
+            }
+            return `📊 **Resumen del Corredor Vial La Candelaria:**\n• **Punto crítico:** ${state.activeIncidents[0]}\n• **Alternativa recomendada:** Usar **Av. México** o **Av. Este 2** para evitar el tramo congestionado de la Av. Urdaneta.`;
+        }
+    </script>
+
+</body></html>
